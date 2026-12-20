@@ -1,3 +1,5 @@
+name: creovastudio-next
+
 services:
   frontend:
     build:
