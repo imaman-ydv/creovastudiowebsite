@@ -31,7 +31,7 @@ const seedProjects: Project[] = [
   { title: 'Royal Stick Enterprises', slug: 'royal-stick-enterprises', category: 'Branding · Website · Catalogue', summary: 'A brand identity, materials catalogue and responsive website for a packaging supplier.', body: 'Royal Stick Enterprises serves packaging, self-adhesive label and converting businesses with filmic facestock, paper facestock and release liners. Creova Studio designed the Royal Stick logo and premium materials catalogue, then built a responsive website to introduce the company, organise its product ranges, explain industry applications, and make enquiries easy.', image: '/assets/royal-stick-preview.webp', document: 'projects/documents/royal-stick-premium-catalogue.pdf', external_url: 'https://imaman-ydv.github.io/royalstick/', featured: true },
 ];
 const nav: { label: string; url: string }[] = [{ label: 'Home', url: '/' }, { label: 'Services', url: '/services' }, { label: 'Our Work', url: '/work' }, { label: 'How We Work', url: '/how-we-work' }, { label: 'About', url: '/about' }, { label: 'Insights', url: '/insights' }];
-const initialData: Data = { ...empty, services: seedServices, projects: seedProjects, navigation: nav, process_steps: seedSteps, faqs: seedFaqs };
+const initialData: Data = { ...empty, services: seedServices, projects: seedProjects, pages: [{ slug: 'home', title: 'Make your next move unforgettable', description: 'Independent creative studio for brands ready to grow.', body: 'We build distinctive brands and digital experiences—from the first idea to the final frame.' }], navigation: nav, process_steps: seedSteps, faqs: seedFaqs };
 function App() {
   const [data, setData] = useState<Data>(initialData);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,7 +39,7 @@ function App() {
   const [error, setError] = useState('');
   const [designViewport, setDesignViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [path, setPath] = useState(location.pathname.replace(/\/$/, '') || '/');
-  useEffect(() => { fetch('/api/content').then(r => r.ok ? r.json() : empty).then((d: Data) => setData(d)).catch(() => setData(empty)); }, []);
+  useEffect(() => { fetch('/api/content').then(r => r.ok ? r.json() : empty).then((d: Data) => setData({ ...d, projects: (d.projects || []).map(project => ({ ...project, image: project.image || '/assets/royal-stick-preview.webp' })) })).catch(() => setData(empty)); }, []);
   useEffect(() => { const sync = () => { setPath(location.pathname.replace(/\/$/, '') || '/'); setMenuOpen(false); window.scrollTo(0, 0); }; addEventListener('popstate', sync); return () => removeEventListener('popstate', sync); }, []);
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
